@@ -1,15 +1,34 @@
 # sesli-sticker
 
-Kendi videolarından WhatsApp sesli sticker'ı üretmek için açık kaynak araç.
+Kendi videolarından WhatsApp **sesli sticker** paketi hazırlamak için açık kaynak araç.
+Video telefonundan çıkmaz: bütün işleme tarayıcıda yapılır.
 
-- `encoder/encode.py`: video → 512×512 hareketli WebP (EXIF'te `sound-sha256`) + Ogg/Opus ses.
-  Çıktı yapısı, WhatsApp kanallarında dolaşan gerçek sesli sticker'larla aynıdır.
+**Uygulama:** https://mvelinamli.github.io/sesli-sticker/ (telefonda açıp "Ana ekrana ekle")
 
-Gereksinim: ffmpeg (libwebp_anim, libopus), Python 3.
+## Parçalar
+
+| Klasör | Ne yapar |
+| --- | --- |
+| `app/` | Hazırlama ekranı (PWA): kesit önerisi, kare kırpma, etiketler, ffmpeg.wasm ile kodlama |
+| `encoder/` | Aynı kodlayıcının komut satırı sürümü (Python + ffmpeg) |
+
+Çıktı paketi: `sticker.webp` (512×512 hareketli WebP, ≤10 sn, ≤800 KB, EXIF'te `sound-sha256`) +
+`sound.ogg` (Opus, mono, 48 kHz) + `meta.json`. Yapı, WhatsApp'ta dolaşan sesli sticker'larla aynıdır.
 
 ```
 python3 encoder/encode.py girdi.mp4 cikti/ --start 0 --dur 10
 ```
 
-Not: WhatsApp'ın üçüncü taraf uygulamalar için sesli sticker API'si yoktur. Gönderim katmanı ayrıdır ve
-resmi olmayan istemci kullanır; kullanım şartlarına aykırıdır, ayrı bir numarayla kullanılması önerilir.
+## WhatsApp'a gönderme hakkında
+
+WhatsApp'ın üçüncü taraf uygulamalar için sesli sticker API'si henüz yok
+([WhatsApp/stickers#1163](https://github.com/WhatsApp/stickers/issues/1163)). Paketi WhatsApp'a sesli sticker
+olarak göndermek resmi olmayan bir istemci gerektirir. Bu, WhatsApp kullanım şartlarına aykırıdır ve
+hesabın kapatılmasına yol açabilir. Gönderim için ayrı bir numara kullanılması önerilir. Kişisel hesabınızı
+riske atmayın.
+
+Bu depo içerik barındırmaz. Kullandığınız videoların haklarından siz sorumlusunuz.
+
+## Lisans
+
+MIT
