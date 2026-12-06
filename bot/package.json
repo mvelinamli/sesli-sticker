@@ -1,0 +1,27 @@
+{
+  "name": "sesli-sticker-bot",
+  "version": "1.0.0",
+  "scripts": {
+    "pair": "tsx src/cli.ts pair",
+    "groups": "tsx src/cli.ts groups",
+    "send": "tsx src/cli.ts send",
+    "watch": "tsx src/cli.ts watch",
+    "typecheck": "tsc",
+    "test": "tsx --test test/*.test.ts"
+  },
+  "dependencies": {
+    "baileys": "^7.1.0",
+    "fflate": "^0.8.3",
+    "pino": "^10.4.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  },
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  }
+}
