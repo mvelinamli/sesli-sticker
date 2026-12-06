@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#128c7e" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>Sesli Sticker</title>
+</head>
+<body>
+  <header><h1>Sesli Sticker</h1><p class="muted">Video telefonundan çıkmaz.</p></header>
+
+  <main>
+    <section id="step-pick" class="card">
+      <h2>1. Video seç</h2>
+      <label class="button primary">
+        Video seç
+        <input id="file" type="file" accept="video/*" hidden />
+      </label>
+      <p id="file-info" class="muted"></p>
+    </section>
+
+    <section id="step-trim" class="card" hidden>
+      <h2>2. Kesit</h2>
+      <div class="stage">
+        <video id="video" playsinline muted></video>
+        <div id="crop" class="crop" title="Kareyi sürükle"></div>
+      </div>
+      <canvas id="wave" height="64"></canvas>
+      <div class="row">
+        <label>Süre <output id="dur-out">10,0 sn</output>
+          <input id="dur" type="range" min="1" max="10" step="0.1" value="10" />
+        </label>
+      </div>
+      <div class="row">
+        <button id="suggest">Önerilen kesit</button>
+        <button id="play">Kesiti dinle</button>
+        <span id="range-info" class="muted"></span>
+      </div>
+      <p class="muted small">Dalga formunda pencereyi sürükleyerek kesiti, videoda kareyi sürükleyerek kırpmayı değiştir.</p>
+    </section>
+
+    <section id="step-tags" class="card" hidden>
+      <h2>3. Etiketler</h2>
+      <label>Başlık <input id="title" type="text" placeholder="Örn. Tabi siz anneleri tarafından..." /></label>
+      <label>Kaynak <input id="source" type="text" placeholder="Dizi, film, arkadaş videosu..." /></label>
+      <div>Duygu</div>
+      <div id="moods" class="chips"></div>
+      <label>Emoji <input id="emoji" type="text" value="🔊" maxlength="4" class="short" /></label>
+    </section>
+
+    <section id="step-make" class="card" hidden>
+      <h2>4. Oluştur</h2>
+      <button id="make" class="primary">Sticker'ı oluştur</button>
+      <p id="progress" class="muted"></p>
+      <div id="result" hidden>
+        <div class="result-row">
+          <img id="out-img" alt="Sticker önizlemesi" />
+          <div>
+            <audio id="out-audio" controls></audio>
+            <p id="out-info" class="muted small"></p>
+          </div>
+        </div>
+        <div class="row">
+          <button id="share" class="primary">Paylaş</button>
+          <button id="download">Paketi indir (.zip)</button>
+        </div>
+        <p class="muted small">Paket: sticker.webp + sound.ogg + meta.json. Gönderici bot bu paketi WhatsApp'a sesli sticker olarak gönderir.</p>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
