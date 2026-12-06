@@ -6,6 +6,10 @@ gönderir. [Baileys](https://github.com/WhiskeySockets/Baileys) ile, ayrı bir n
 > **Risk:** Bu, WhatsApp'ın resmi olmayan bir istemcisidir ve kullanım şartlarına aykırıdır. Gönderici numara
 > kapatılabilir. Kişisel numaranı kullanma. Ayrı bir numara kullanırsan risk o numarada kalır, gruptaki
 > herkes sticker'ı kendi hesabından iletip favorileyebilir (iletmek normal bir WhatsApp davranışıdır).
+>
+> **Gerçek deneyim (Aralık 2026):** Aynı gün kaydedilen bir gönderici numara, bot eşleştirildikten ve ilk
+> sesli sticker gönderildikten birkaç dakika sonra WhatsApp tarafından yasaklandı. Bu aracı kullanırsan
+> numaranın kapatılmasını beklenen bir sonuç olarak kabul et.
 
 ## Kurulum (bir kez)
 
